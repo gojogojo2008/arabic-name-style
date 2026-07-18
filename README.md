@@ -1,0 +1,1 @@
+# arabic-name-style
