@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+زخــــرفــــة الأســــمـــاء العـــربــــيــــة والإنــــجــــلـــيـــزيــــة
+</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial,Tahoma;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:800px;
+margin:auto;
+}
+
+h1{
+font-size:28px;
+color:#ffd700;
+}
+
+input{
+width:90%;
+padding:15px;
+font-size:20px;
+border-radius:10px;
+text-align:center;
+margin:20px;
+}
+
+button{
+padding:12px 20px;
+border:0;
+border-radius:10px;
+cursor:pointer;
+}
+
+.decorate{
+background:#ffd700;
+font-size:18px;
+}
+
+.section{
+font-size:23px;
+color:#ffd700;
+margin-top:30px;
+font-weight:bold;
+}
+
+.box{
+background:#222;
+margin:10px;
+padding:15px;
+border-radius:12px;
+font-size:22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+direction:rtl;
+unicode-bidi:plaintext;
+}
+
+.copy{
+background:#444;
+color:white;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+✨ زخــــرفــــة الأســــمـــاء ✨
+</h1>
+
+<h2>
+العـــربــــيــــة والإنــــجــــلـــيـــزيــــة
+</h2>
+
+
+<input id="name" placeholder="اكتب الاسم هنا">
+
+
+<br>
+
+<button class="decorate" onclick="decorate()">
+زخــــرفــــة
+</button>
+
+
+<div id="result"></div>
+
+
+</div>
+
+<script>
+
+function copyText(text){
+
+navigator.clipboard.writeText(text);
+
+alert("تم النسخ ✅");
+
+}
+
+
+
+function box(text){
+
+return `
+
+<div class="box">
+
+<span>${text}</span>
+
+<button class="copy" onclick="copyText('${text}')">
+
+نسخ
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+
+// ✨ تغيير شكل الحروف
+function changeStyle(name){
+
+let styles=[];
+
+let normal="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+let fonts=[
+
+// 1
+"ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ",
+
+// 2
+"ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ",
+
+// 3
+"ᎯᏰᏨᎠᎬᎰᏩᎻᎥᏠᏦᏝᎷᏁᎾᏢᏅᎡᏕᎢᏬᏉᏔᎲᎽᏃᎯᏰᏨᎠᎬᎰᏩᎻᎥᏠᏦᏝᎷᏁᎾᏢᏅᎡᏕᎢᏬᏉᏔᎲᎽᏃ",
+
+// 4
+"ĂɃČĐ€₣ǤĦĨĴҜŁMŇØƤǪŘŞŦŮVŴӾɎŽăɃčđ€₣ǥħĩĵҝłmňøƤǭřşŧůvŵӿɏž"
+
+];
+
+function convert(font){
+
+let out="";
+
+for(let c of name){
+
+let i=normal.indexOf(c);
+
+out += i>=0 ? font[i] : c;
+
+}
+
+return out;
+
+}
+
+
+// الإنجليزية
+
+if(!(/[\u0600-\u06FF]/.test(name))){
+
+for(let f of fonts){
+
+styles.push(convert(f));
+
+}
+
+styles.push("⚔️"+convert(fonts[0])+"⚔️");
+styles.push("꧁☠"+convert(fonts[1])+"☠꧂");
+styles.push("✦"+convert(fonts[2])+"✦");
+styles.push("♛"+convert(fonts[3])+"♛");
+
+}
+
+
+// العربية
+
+else{
+
+styles.push("『"+name.split("").join("ــــ")+"』");
+
+styles.push(name.split("").join(" "));
+
+styles.push("꧁"+name.split("").join("ــــ")+"꧂");
+
+styles.push("亗"+name.split("").join("ــــ")+"亗");
+
+styles.push("✦"+name.split("").join("ــــ")+"✦");
+
+styles.push("★"+name.split("").join("ــــ")+"★");
+
+styles.push("☬"+name.split("").join(" ")+"☬");
+
+styles.push("༒"+name.split("").join("ــــ")+"༒");
+
+}
+
+return styles;
+
+}
+
+
+
+// ⚔️ الألعاب
+
+function games(name){
+
+return [
+
+"亗"+name+"亗",
+
+"〆"+name+"〆",
+
+"メ"+name+"メ",
+
+"ツ"+name+"ツ",
+
+"シ"+name+"シ",
+
+"⚔"+name+"⚔",
+
+"★"+name+"★",
+
+"『亗"+name+"亗』",
+
+"×͜×"+name,
+
+"☯"+name+"☯"
+
+];
+
+}
+
+
+
+// 🖤 المخيفة
+
+function scary(name){
+
+return [
+
+"☠"+name+"☠",
+
+"༒"+name+"༒",
+
+"☬"+name+"☬",
+
+"𖤐"+name+"𖤐",
+
+"♱"+name+"♱",
+
+"⛧"+name+"⛧",
+
+"☣"+name+"☣",
+
+"『☠"+name+"☠』",
+
+"⚰"+name+"⚰",
+
+"◥"+name+"◤"
+
+];
+
+}
+
+// 💖 الرومانسية
+
+function romantic(name){
+
+return [
+
+"♡"+name+"♡",
+
+"♥"+name+"♥",
+
+"🌹"+name+"🌹",
+
+"💞"+name+"💞",
+
+"❣"+name+"❣"
+
+];
+
+}
+
+
+
+// 🌙 الغامضة
+
+function mystery(name){
+
+return [
+
+"☾"+name+"☽",
+
+"✧"+name+"✧",
+
+"✦"+name+"✦",
+
+"◇"+name+"◇",
+
+"۝"+name+"۝"
+
+];
+
+}
+
+
+
+
+function addSection(title,list){
+
+let result=document.getElementById("result");
+
+
+result.innerHTML +=
+
+`<div class="section">${title}</div>`;
+
+
+list.forEach(item=>{
+
+result.innerHTML += box(item);
+
+});
+
+}
+
+
+
+
+function decorate(){
+
+let name=document.getElementById("name").value.trim();
+
+let result=document.getElementById("result");
+
+
+result.innerHTML="";
+
+
+if(name==""){
+
+result.innerHTML="اكتب اسماً";
+
+return;
+
+}
+
+
+
+// ✨ تغيير شكل الحروف
+
+addSection(
+"✨ تغيير شكل الحروف",
+changeStyle(name)
+);
+
+
+
+// ⚔️ الألعاب
+
+addSection(
+"⚔️ زخارف الألعاب",
+games(name)
+);
+
+
+
+// 🖤 المخيفة
+
+addSection(
+"🖤 الزخارف المخيفة",
+scary(name)
+);
+
+
+
+// 💖 الرومانسية
+
+addSection(
+"💖 الزخارف الرومانسية",
+romantic(name)
+);
+
+
+
+// 🌙 الغامضة
+
+addSection(
+"🌙 الزخارف الغامضة",
+mystery(name)
+);
+
+
+}
+
+
+
+</script>
+
+</body>
+
+</html>
